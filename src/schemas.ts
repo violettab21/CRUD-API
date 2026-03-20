@@ -1,5 +1,6 @@
 const productSchema = {
   type: "object",
+  required: ["name", "description", "price", "category", "inStock"],
   properties: {
     id: { type: "string", format: "uuid" },
     name: { type: "string" },
@@ -10,6 +11,12 @@ const productSchema = {
   },
 } as const;
 
+const messageSchema = {
+  type: "object",
+  properties: {
+    message: { type: "string" },
+  },
+};
 export const getProductsSchema = {
   response: {
     200: {
@@ -29,6 +36,36 @@ export const getProductSchema = {
   },
   response: {
     200: productSchema,
+  },
+} as const;
+
+export const deleteProductSchema = {
+  params: {
+    type: "object",
+    required: ["productId"],
+    properties: {
+      productId: { type: "string", format: "uuid" },
+    },
+  },
+  response: {
+    204: messageSchema,
+    404: messageSchema,
+  },
+} as const;
+
+export const updateProductSchema = {
+  params: {
+    type: "object",
+    required: ["productId"],
+    properties: {
+      productId: { type: "string", format: "uuid" },
+    },
+  },
+  body: productSchema,
+  response: {
+    200: productSchema,
+    404: messageSchema,
+    400: messageSchema,
   },
 } as const;
 

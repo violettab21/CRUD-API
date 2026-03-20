@@ -1,0 +1,3 @@
+export const GENERIC_ERROR_MESSAGE = "Something went wrong";
+export const GENERIC_SUCCESS_MESSAGE = "OK";
+export const NOT_FOUND_MESSAGE = "Product not found";

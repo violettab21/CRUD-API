@@ -1,5 +1,5 @@
 export interface IProduct {
-  id: string;
+  id?: string;
   name: string;
   description: string;
   price: number;
@@ -16,7 +16,7 @@ export interface IReply {
 }
 
 export interface IBody {
-  id: string;
+  id?: string;
   name: string;
   description: string;
   price: number;
