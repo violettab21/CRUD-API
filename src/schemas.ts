@@ -8,7 +8,7 @@ const productSchema = {
     category: { type: "string" },
     inStock: { type: "boolean" },
   },
-};
+} as const;
 
 export const getProductsSchema = {
   response: {
@@ -17,5 +17,26 @@ export const getProductsSchema = {
       items: productSchema,
     },
   },
-};
+} as const;
+
+export const getProductSchema = {
+  params: {
+    type: "object",
+    required: ["productId"],
+    properties: {
+      productId: { type: "string", format: "uuid" },
+    },
+  },
+  response: {
+    200: productSchema,
+  },
+} as const;
+
+export const postProductSchema = {
+  body: productSchema,
+  response: {
+    201: productSchema,
+  },
+} as const;
+
 console.log("hello");

@@ -1,11 +1,15 @@
 import fastify from "fastify";
-import type { IProduct } from "./types.js";
-import { getProductsSchema } from "./schemas.js";
+import type { IBody, IParams, IProduct, IReply } from "./types.js";
+import {
+  getProductsSchema,
+  getProductSchema,
+  postProductSchema,
+} from "./schemas.js";
 
 const server = fastify();
 const products: IProduct[] = [
   {
-    id: "1",
+    id: "8a3aca80-5029-4979-b66d-9b579f8780d8",
     name: "Book1",
     description: "hello it's description1",
     price: 2,
@@ -13,7 +17,7 @@ const products: IProduct[] = [
     inStock: true,
   },
   {
-    id: "2",
+    id: "8a3aca80-5029-4979-b66d-9b579f8780d7",
     name: "Book2",
     description: "hello it's description2",
     price: 3,
@@ -28,6 +32,51 @@ server.get(
   async (request, reply) => {
     try {
       reply.code(200).send(products);
+    } catch (error) {
+      console.log(error);
+    }
+  },
+);
+
+server.get<{ Params: IParams; Replay: IReply }>(
+  "/api/products/:productId",
+  { schema: getProductSchema },
+  async (request, reply) => {
+    try {
+      const { productId } = request.params;
+      const productToReturn = products.find(
+        (product) => product.id === productId,
+      );
+      if (productToReturn) {
+        reply.code(200).send(productToReturn);
+      } else {
+        reply.code(404).send({ message: "No product found" });
+      }
+    } catch (error) {
+      console.log(error);
+    }
+  },
+);
+
+server.post<{ Body: IBody }>(
+  "/api/products",
+  {
+    schema: postProductSchema,
+    preValidation: (request, reply, done) => {
+      const { price } = request.body;
+      if (price < 0 || !Number(price)) {
+        reply.code(400).send({ message: "Price should be a positive number" });
+      } else {
+        done();
+      }
+    },
+  },
+  async (request, reply) => {
+    try {
+      const newProduct = request.body;
+      products.push(newProduct);
+
+      reply.code(201).send(newProduct);
     } catch (error) {
       console.log(error);
     }
