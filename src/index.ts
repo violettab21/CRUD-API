@@ -14,9 +14,10 @@ import {
   NOT_FOUND_MESSAGE,
 } from "./constants.js";
 import { productsStorage } from "./products.js";
+import dotenv from "dotenv";
 
 const server = fastify();
-
+dotenv.config({ path: ".env" });
 server.get(
   "/api/products",
   { schema: getProductsSchema },
@@ -123,7 +124,7 @@ server.put<{ Params: IParams; Body: IBody }>(
   },
 );
 
-server.listen({ port: 8080 }, (err, address) => {
+server.listen({ port: Number(process.env.PORT) }, (err, address) => {
   if (err) {
     console.error(err);
     process.exit(1);
