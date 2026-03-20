@@ -1,5 +1,5 @@
 import fastify from "fastify";
-import type { IBody, IParams, IProduct, IReply } from "./types.js";
+import type { IBody, IParams, IReply } from "./types.js";
 import {
   getProductsSchema,
   getProductSchema,
@@ -13,33 +13,16 @@ import {
   GENERIC_SUCCESS_MESSAGE,
   NOT_FOUND_MESSAGE,
 } from "./constants.js";
+import { productsStorage } from "./products.js";
 
 const server = fastify();
-const products: IProduct[] = [
-  {
-    id: "8a3aca80-5029-4979-b66d-9b579f8780d8",
-    name: "Book1",
-    description: "hello it's description1",
-    price: 2,
-    category: "books",
-    inStock: true,
-  },
-  {
-    id: "8a3aca80-5029-4979-b66d-9b579f8780d7",
-    name: "Book2",
-    description: "hello it's description2",
-    price: 3,
-    category: "books",
-    inStock: false,
-  },
-];
 
 server.get(
   "/api/products",
   { schema: getProductsSchema },
   async (request, reply) => {
     try {
-      reply.code(200).send(products);
+      reply.code(200).send(productsStorage.getProducts());
     } catch (error) {
       console.log(error);
     }
@@ -52,9 +35,7 @@ server.get<{ Params: IParams; Replay: IReply }>(
   async (request, reply) => {
     try {
       const { productId } = request.params;
-      const productToReturn = products.find(
-        (product) => product.id === productId,
-      );
+      const productToReturn = productsStorage.getProduct(productId);
       if (productToReturn) {
         reply.code(200).send(productToReturn);
       } else {
@@ -91,7 +72,7 @@ server.post<{ Body: IBody }>(
         category,
         inStock,
       };
-      products.push(product);
+      productsStorage.addProduct(product);
 
       reply.code(201).send(product);
     } catch {
@@ -108,13 +89,11 @@ server.delete<{ Params: IParams }>(
   async (request, reply) => {
     try {
       const { productId } = request.params;
-      const productToDelete = products.findIndex(
-        (product) => product.id === productId,
-      );
+      const productToDelete = productsStorage.getProductIndex(productId);
       if (productToDelete === -1) {
         reply.code(404).send({ message: NOT_FOUND_MESSAGE });
       } else {
-        products.splice(productToDelete, 1);
+        productsStorage.deleteProduct(productId);
         reply.code(204).send({ message: GENERIC_SUCCESS_MESSAGE });
       }
     } catch {
@@ -131,23 +110,12 @@ server.put<{ Params: IParams; Body: IBody }>(
   async (request, reply) => {
     try {
       const { productId } = request.params;
-      const { name, description, category, price, inStock } = request.body;
-      const productToUpdateIndex = products.findIndex(
-        (product) => product.id === productId,
-      );
+      const productToUpdateIndex = productsStorage.getProductIndex(productId);
       if (productToUpdateIndex === -1) {
         reply.code(404).send({ message: NOT_FOUND_MESSAGE });
       } else {
-        const updatedProduct: IProduct = {
-          id: productId,
-          name: name,
-          description: description,
-          price: price,
-          category: category,
-          inStock: inStock,
-        };
-        products[productToUpdateIndex] = updatedProduct;
-        reply.code(200).send(products[productToUpdateIndex]);
+        productsStorage.updateProduct(productId, request.body);
+        reply.code(200).send(productsStorage.products[productToUpdateIndex]);
       }
     } catch {
       reply.code(500).send({ message: GENERIC_ERROR_MESSAGE });
