@@ -12,24 +12,7 @@ interface ProductsStorage {
 }
 
 export const productsStorage: ProductsStorage = {
-  products: [
-    {
-      id: "8a3aca80-5029-4979-b66d-9b579f8780d8",
-      name: "Book1",
-      description: "hello it's description1",
-      price: 2,
-      category: "books",
-      inStock: true,
-    },
-    {
-      id: "8a3aca80-5029-4979-b66d-9b579f8780d7",
-      name: "Book2",
-      description: "hello it's description2",
-      price: 3,
-      category: "books",
-      inStock: false,
-    },
-  ],
+  products: [],
   getProducts() {
     return this.products;
   },
