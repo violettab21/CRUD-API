@@ -23,6 +23,7 @@ export const getProductsSchema = {
       type: "array",
       items: productSchema,
     },
+    500: messageSchema,
   },
 } as const;
 
@@ -36,6 +37,9 @@ export const getProductSchema = {
   },
   response: {
     200: productSchema,
+    404: messageSchema,
+    400: messageSchema,
+    500: messageSchema,
   },
 } as const;
 
@@ -50,6 +54,8 @@ export const deleteProductSchema = {
   response: {
     204: messageSchema,
     404: messageSchema,
+    400: messageSchema,
+    500: messageSchema,
   },
 } as const;
 
@@ -66,6 +72,7 @@ export const updateProductSchema = {
     200: productSchema,
     404: messageSchema,
     400: messageSchema,
+    500: messageSchema,
   },
 } as const;
 
@@ -73,6 +80,9 @@ export const postProductSchema = {
   body: productSchema,
   response: {
     201: productSchema,
+    404: messageSchema,
+    400: messageSchema,
+    500: messageSchema,
   },
 } as const;
 

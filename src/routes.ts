@@ -1,5 +1,5 @@
 import Fastify from "fastify";
-import type { IBody, IParams, IReply } from "./types.js";
+import type { IBody, IParams, IReply, IReplyProducts } from "./types.js";
 import {
   getProductsSchema,
   getProductSchema,
@@ -11,7 +11,9 @@ import { randomUUID } from "node:crypto";
 import {
   GENERIC_ERROR_MESSAGE,
   GENERIC_SUCCESS_MESSAGE,
+  INVALID_PRICE_MESSAGE,
   NOT_FOUND_MESSAGE,
+  ROUTES,
 } from "./constants.js";
 import { productsStorage } from "./products.js";
 
@@ -20,20 +22,20 @@ export const setUpServer = () => {
     logger: true,
   });
 
-  server.get(
-    "/api/products",
+  server.get<{ Reply: IReplyProducts }>(
+    ROUTES.products,
     { schema: getProductsSchema },
     async (request, reply) => {
       try {
         reply.code(200).send(productsStorage.getProducts());
-      } catch (error) {
-        console.log(error);
+      } catch {
+        reply.code(500).send({ message: GENERIC_ERROR_MESSAGE });
       }
     },
   );
 
-  server.get<{ Params: IParams; Replay: IReply }>(
-    "/api/products/:productId",
+  server.get<{ Params: IParams; Reply: IReply }>(
+    ROUTES.product,
     { schema: getProductSchema },
     async (request, reply) => {
       try {
@@ -50,16 +52,14 @@ export const setUpServer = () => {
     },
   );
 
-  server.post<{ Body: IBody }>(
-    "/api/products",
+  server.post<{ Body: IBody; Reply: IReply }>(
+    ROUTES.products,
     {
       schema: postProductSchema,
       preValidation: (request, reply, done) => {
         const { price } = request.body;
         if (price < 0 || !Number(price)) {
-          reply
-            .code(400)
-            .send({ message: "Price should be a positive number" });
+          reply.code(400).send({ message: INVALID_PRICE_MESSAGE });
         } else {
           done();
         }
@@ -90,7 +90,7 @@ export const setUpServer = () => {
   );
 
   server.delete<{ Params: IParams }>(
-    "/api/products/:productId",
+    ROUTES.product,
     {
       schema: deleteProductSchema,
     },
@@ -113,16 +113,14 @@ export const setUpServer = () => {
     },
   );
 
-  server.put<{ Params: IParams; Body: IBody }>(
-    "/api/products/:productId",
+  server.put<{ Params: IParams; Body: IBody; Reply: IReply }>(
+    ROUTES.product,
     {
       schema: updateProductSchema,
       preValidation: (request, reply, done) => {
         const { price } = request.body;
         if (price < 0 || !Number(price)) {
-          reply
-            .code(400)
-            .send({ message: "Price should be a positive number" });
+          reply.code(400).send({ message: INVALID_PRICE_MESSAGE });
         } else {
           done();
         }
@@ -136,7 +134,12 @@ export const setUpServer = () => {
           reply.code(404).send({ message: NOT_FOUND_MESSAGE });
         } else {
           productsStorage.updateProduct(productId, request.body);
-          reply.code(200).send(productsStorage.products[productToUpdateIndex]);
+          if (productsStorage.products[productToUpdateIndex]) {
+            reply
+              .code(200)
+              .send(productsStorage.products[productToUpdateIndex]);
+          }
+
           if (process && process.send) {
             process.send(productsStorage.products);
           }
