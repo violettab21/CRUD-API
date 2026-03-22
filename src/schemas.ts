@@ -86,4 +86,4 @@ export const postProductSchema = {
   },
 } as const;
 
-console.log("hello");
+

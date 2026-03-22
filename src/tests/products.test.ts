@@ -12,7 +12,7 @@ const testProduct = {
   inStock: true,
 };
 
-const server = setUpServer();
+const server = setUpServer(false);
 
 describe("scenario 1: CRUD product", () => {
   let productId = "";
@@ -21,7 +21,6 @@ describe("scenario 1: CRUD product", () => {
       method: "GET",
       url: "/api/products",
     });
-    console.log(response.json());
     assert.strictEqual(response.statusCode, 200);
     assert.strictEqual(response.json().length, 0);
   });
@@ -64,7 +63,7 @@ describe("scenario 1: CRUD product", () => {
   });
 });
 
-describe("scenario2", () => {
+describe("scenario2 - negative get/post/put", () => {
   let productId = "";
   it('requests the "/api/products/:productId" route with get method when invalid productId provided', async () => {
     const response = await server.inject({
@@ -143,7 +142,7 @@ describe("scenario2", () => {
   });
 });
 
-describe("scenario3", () => {
+describe("scenario3 - negative delete/put", () => {
   it('request the "/api/products" route with delete method, when non-existing id passed', async () => {
     const randomId = randomUUID();
     const responseDelete = await server.inject({

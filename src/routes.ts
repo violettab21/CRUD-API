@@ -17,9 +17,9 @@ import {
 } from "./constants.js";
 import { productsStorage } from "./products.js";
 
-export const setUpServer = () => {
+export const setUpServer = (isLogger: boolean) => {
   const server = Fastify({
-    logger: true,
+    logger: isLogger,
   });
 
   server.get<{ Reply: IReplyProducts }>(

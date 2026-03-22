@@ -1,8 +1,7 @@
-
 import { setUpServer } from "./routes.js";
 
 export const createServer = (port: number) => {
-  const server = setUpServer();
+  const server = setUpServer(true);
   server.listen({ port: port }, (err, address) => {
     if (err) {
       console.error(err);
