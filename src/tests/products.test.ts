@@ -1,6 +1,6 @@
 import { describe, it } from "node:test";
 import assert from "node:assert";
-import { server } from "../routes.js";
+import { setUpServer } from "../routes.js";
 import { randomUUID } from "node:crypto";
 import type { IProduct } from "../types.js";
 
@@ -11,6 +11,8 @@ const testProduct = {
   category: "category",
   inStock: true,
 };
+
+const server = setUpServer();
 
 describe("scenario 1: CRUD product", () => {
   let productId = "";

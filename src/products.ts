@@ -1,6 +1,6 @@
 import type { IProduct } from "./types.js";
 
-interface ProductsStorage {
+export interface ProductsStorage {
   products: IProduct[];
   getProducts(): IProduct[];
   getProduct(id: string): IProduct | null;
@@ -9,10 +9,14 @@ interface ProductsStorage {
   getProductIndex(id: string): number;
   updateProduct(id: string, updatedProduct: IProduct): void;
   deleteProduct(id: string): void;
+  syncProducts(products: IProduct[]): void;
 }
 
 export const productsStorage: ProductsStorage = {
   products: [],
+  syncProducts(products: IProduct[]) {
+    this.products = products;
+  },
   getProducts() {
     return this.products;
   },

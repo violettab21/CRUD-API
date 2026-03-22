@@ -19,6 +19,7 @@
   "author": "",
   "license": "ISC",
   "dependencies": {
+    "@fastify/http-proxy": "^11.4.2",
     "@fastify/type-provider-json-schema-to-ts": "^5.0.0",
     "dotenv": "^17.3.1",
     "fastify": "^5.8.2"
