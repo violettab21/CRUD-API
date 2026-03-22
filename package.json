@@ -9,7 +9,8 @@
     "build": "tsc -p tsconfig.json",
     "start:prod": "npm run build && node dist/index.js",
     "lint": "eslint src/**/*.ts",
-    "test": "node --loader ts-node/esm src/tests/products.test.ts"
+    "test": "node --loader ts-node/esm src/tests/products.test.ts",
+    "start:multi": "npm run build && node dist/load-balancer.js"
   },
   "repository": {
     "type": "git",
