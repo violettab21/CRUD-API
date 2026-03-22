@@ -1,0 +1,41 @@
+{
+  "name": "crud-api",
+  "version": "1.0.0",
+  "description": "",
+  "main": "dist/index.js",
+  "type": "module",
+  "scripts": {
+    "start:dev": "nodemon --watch src ./src/index.ts",
+    "build": "tsc -p tsconfig.json",
+    "start:prod": "npm run build && node dist/index.js",
+    "lint": "eslint src/**/*.ts",
+    "test": "node --loader ts-node/esm src/tests/products.test.ts",
+    "start:multi": "npm run build && node dist/load-balancer.js"
+  },
+  "repository": {
+    "type": "git",
+    "url": "pers:violettab21/CRUD-API.git"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "dependencies": {
+    "@fastify/http-proxy": "^11.4.2",
+    "@fastify/type-provider-json-schema-to-ts": "^5.0.0",
+    "dotenv": "^17.3.1",
+    "fastify": "^5.8.2"
+  },
+  "devDependencies": {
+    "@eslint/js": "^10.0.1",
+    "@types/node": "^25.5.0",
+    "@typescript-eslint/eslint-plugin": "^8.57.1",
+    "@typescript-eslint/parser": "^8.57.1",
+    "eslint": "^10.0.3",
+    "globals": "^17.4.0",
+    "nodemon": "^3.1.14",
+    "ts-node": "^10.9.2",
+    "ts-node-dev": "^2.0.0",
+    "typescript": "^5.9.3",
+    "typescript-eslint": "^8.57.1"
+  }
+}
